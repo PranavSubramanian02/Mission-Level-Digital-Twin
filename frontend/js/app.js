@@ -105,7 +105,7 @@ async function startLiveTwin() {
         gust_sigma_ms: p.gust_sigma_ms,
     });
 
-    activeSocket = TwinAPI.openTelemetrySocket((msg) => {
+    activeSocket = await TwinAPI.openTelemetrySocket((msg) => {
         const t = msg.truth;
         const u = msg.ukf;
         document.getElementById("live-soc").textContent = `${(u.soc * 100).toFixed(1)} %`;
@@ -165,7 +165,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     });
     const ensureLive = async () => {
-        if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) await startLiveTwin();
+        if (!activeSocket || activeSocket.readyState !== 1) await startLiveTwin();
     };
     document.getElementById("btn-fault-icing").addEventListener("click", async () => {
         await ensureLive();
@@ -197,8 +197,8 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("global-advisory").textContent = "EXPORTED_300DPI";
             gallery.style.display = "grid";
             gallery.innerHTML = (res.files || []).map((f) => `
-                <a class="export-thumb" href="/figures/${f}" target="_blank" download="${f}">
-                    <img src="/figures/${f}?t=${ts}" alt="${f}">
+                <a class="export-thumb" href="figures/${f}" target="_blank" download="${f}">
+                    <img src="figures/${f}?t=${ts}" alt="${f}">
                     <span>${f}</span>
                 </a>
             `).join("");
@@ -208,6 +208,12 @@ window.addEventListener("DOMContentLoaded", () => {
         } finally {
             btn.disabled = false;
             btn.textContent = "Export 300 DPI Figures";
+        }
+    });
+    TwinAPI.isStaticMode().then((isStatic) => {
+        if (isStatic) {
+            const zipBtn = document.getElementById("btn-download-zip");
+            if (zipBtn) zipBtn.setAttribute("href", "figures/mission_twin_300dpi_figures.zip");
         }
     });
     // Auto-run initial pre-flight sweep on page load
