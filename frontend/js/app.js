@@ -62,32 +62,56 @@ function bindTabs() {
 }
 
 async function runPreflight() {
-    const data = await TwinAPI.evaluatePreflight(readParams());
-    cachedRoutes = data.routes;
-    const mid = data.routes[1] || data.routes[0];
-    document.getElementById("kpi-psucc").textContent = `${(mid.risk.p_success * 100).toFixed(1)} %`;
-    document.getElementById("kpi-cvar").textContent = `${(mid.risk.cvar_95_soc * 100).toFixed(1)} %`;
-    document.getElementById("kpi-vterm").textContent = `${mid.risk.min_vterm_p05.toFixed(2)} V`;
-    document.getElementById("kpi-time").textContent = `${(mid.risk.time_mean_s / 60).toFixed(1)} min`;
-    setAdvisoryBadge(mid.advisory);
+    const btn = document.getElementById("btn-run-preflight");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Running Sweep...";
+    }
+    try {
+        const data = await TwinAPI.evaluatePreflight(readParams());
+        cachedRoutes = data.routes;
+        const mid = data.routes[1] || data.routes[0];
+        document.getElementById("kpi-psucc").textContent = `${(mid.risk.p_success * 100).toFixed(1)} %`;
+        document.getElementById("kpi-cvar").textContent = `${(mid.risk.cvar_95_soc * 100).toFixed(1)} %`;
+        document.getElementById("kpi-vterm").textContent = `${mid.risk.min_vterm_p05.toFixed(2)} V`;
+        document.getElementById("kpi-time").textContent = `${(mid.risk.time_mean_s / 60).toFixed(1)} min`;
+        setAdvisoryBadge(mid.advisory);
 
-    TwinPlots.renderSocVoltage(data.routes);
-    TwinPlots.renderMonteCarloPdf(data.routes);
-    TwinPlots.renderRouteBars(data.routes);
-    TwinPlots.renderPowerCurve(data.power_curve);
+        TwinPlots.renderSocVoltage(data.routes);
+        TwinPlots.renderMonteCarloPdf(data.routes);
+        TwinPlots.renderRouteBars(data.routes);
+        TwinPlots.renderPowerCurve(data.power_curve);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Run Risk Sweep";
+        }
+    }
 }
 
 async function runPareto() {
-    const p = readParams();
-    cachedPareto = await TwinAPI.computePareto({
-        wind_north_ms: p.wind_north_ms,
-        wind_east_ms: p.wind_east_ms,
-        gust_sigma_ms: p.gust_sigma_ms,
-        r0_ohm: p.r0_ohm,
-        n_runs_per_point: 350,
-    });
-    const mode = document.getElementById("sel-pareto-mode").value;
-    TwinPlots.renderPareto3D(cachedPareto, mode);
+    const btn = document.getElementById("btn-run-pareto");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Computing Front...";
+    }
+    try {
+        const p = readParams();
+        cachedPareto = await TwinAPI.computePareto({
+            wind_north_ms: p.wind_north_ms,
+            wind_east_ms: p.wind_east_ms,
+            gust_sigma_ms: p.gust_sigma_ms,
+            r0_ohm: p.r0_ohm,
+            n_runs_per_point: 350,
+        });
+        const mode = document.getElementById("sel-pareto-mode").value;
+        TwinPlots.renderPareto3D(cachedPareto, mode);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Compute Pareto Front";
+        }
+    }
 }
 
 async function startLiveTwin() {
