@@ -41,7 +41,11 @@ function bindSliderReadouts() {
 }
 
 function switchTab(tabName) {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+        const active = b.dataset.tab === tabName;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+    });
     document.querySelectorAll(".view-section").forEach((s) => s.classList.toggle("active", s.id === `view-${tabName}`));
     const target = document.getElementById(`view-${tabName}`);
     target.querySelectorAll(".js-plotly-plot").forEach((el) => Plotly.Plots.resize(el));

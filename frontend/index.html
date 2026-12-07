@@ -15,11 +15,11 @@
             <h1 class="brand-title">Mission-Level Digital Twin</h1>
             <p class="brand-sub">6-State UKF · 1-RC Electro-Thermal ECM · CVaR-95 Risk</p>
         </div>
-        <nav class="nav-tabs" aria-label="Mission Views">
-            <button type="button" class="tab-btn active" data-tab="preflight">Pre-Flight Risk</button>
-            <button type="button" class="tab-btn" data-tab="pareto">3D CVaR Pareto</button>
-            <button type="button" class="tab-btn" data-tab="livetwin">Live UKF Twin</button>
-            <button type="button" class="tab-btn" data-tab="historian">SQL Historian</button>
+        <nav class="nav-tabs" role="tablist" aria-label="Mission Views">
+            <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="preflight">Pre-Flight Risk</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="pareto">3D CVaR Pareto</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="livetwin">Live UKF Twin</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="historian">SQL Historian</button>
         </nav>
         <div id="global-advisory" class="status-pill nominal" role="status" aria-live="polite">STANDBY</div>
     </header>
