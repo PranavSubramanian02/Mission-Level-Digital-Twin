@@ -4,12 +4,12 @@ const TwinPlots = {
     baseLayout(xTitle, yTitle) {
         return {
             paper_bgcolor: "rgba(0,0,0,0)",
-            plot_bgcolor: "#070b13",
-            font: { color: "#cbd5e1", family: "Segoe UI, Inter, sans-serif", size: 11 },
-            margin: { l: 50, r: 45, t: 12, b: 40 },
-            xaxis: { title: xTitle, gridcolor: "#1e293b", zerolinecolor: "#334155" },
-            yaxis: { title: yTitle, gridcolor: "#1e293b", zerolinecolor: "#334155" },
-            legend: { orientation: "h", y: 1.12, font: { size: 10 } },
+            plot_bgcolor: "#000000",
+            font: { color: "#d4d4dc", family: "Inter, system-ui, sans-serif", size: 11 },
+            margin: { l: 52, r: 45, t: 14, b: 42 },
+            xaxis: { title: xTitle, gridcolor: "#242429", zerolinecolor: "#3a3a3f" },
+            yaxis: { title: yTitle, gridcolor: "#242429", zerolinecolor: "#3a3a3f" },
+            legend: { orientation: "h", y: 1.12, font: { size: 11 } },
         };
     },
 
@@ -167,7 +167,7 @@ const TwinPlots = {
 
         const drawScene = () => {
             const w = canvas.width, h = canvas.height;
-            ctx.fillStyle = "#070b13";
+            ctx.fillStyle = "#000000";
             ctx.fillRect(0, 0, w, h);
 
             // 3D wireframe bounding cube & floor grid
@@ -176,7 +176,7 @@ const TwinPlots = {
                 [-1, -1, 1],  [1, -1, 1],  [1, 1, 1],  [-1, 1, 1],
             ].map((c) => project(c[0], c[1], c[2]));
             const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-            ctx.strokeStyle = "#1e293b";
+            ctx.strokeStyle = "#242429";
             ctx.lineWidth = 1.1;
             edges.forEach(([a, b]) => {
                 ctx.beginPath(); ctx.moveTo(corners[a].sx, corners[a].sy); ctx.lineTo(corners[b].sx, corners[b].sy); ctx.stroke();
@@ -225,9 +225,9 @@ const TwinPlots = {
             });
 
             // Legend overlay
-            ctx.fillStyle = "#cbd5e1";
-            ctx.font = "11px Segoe UI, sans-serif";
-            ctx.fillText("Drag to Orbit 3D Cube  |  Cyan: Pareto Front  |  Red: Balanced Knee  |  Amber/Gray: Dominated", 18, 22);
+            ctx.fillStyle = "#d4d4dc";
+            ctx.font = "11px Inter, sans-serif";
+            ctx.fillText("Drag to orbit  ·  Cyan: Pareto Front  ·  Red: Knee Point", 18, 22);
             if (knee) {
                 ctx.fillStyle = "#fca5a5";
                 ctx.font = "11px monospace";
