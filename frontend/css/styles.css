@@ -458,6 +458,12 @@ select {
 }
 
 @media (max-width: 1080px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+    .nav-tabs {
+        flex-wrap: wrap;
+    }
     .shell {
         grid-template-columns: 1fr;
     }
@@ -471,5 +477,12 @@ select {
     .chart-grid-2,
     .export-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
