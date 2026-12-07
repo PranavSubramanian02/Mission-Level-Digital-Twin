@@ -1,6 +1,6 @@
 # Mission-Level Digital Twin Frontend (Figma to HTML5 / CSS3 / Vanilla JS)
 
-This directory contains the browser-based Mission Operations Console for the UAV Digital Twin. It is designed in **Figma** ([Live Figma Design System & Ops Console](https://www.figma.com/design/iHhRuAaPgPHVQPTT3bxsxU)) and implemented using pure **HTML5, CSS3, and Vanilla JavaScript** with **Plotly.js** and native WebSockets, served directly by the FastAPI backend on `http://localhost:8000` with zero build tooling or Node.js dependencies.
+This directory contains the browser-based Mission Operations Console for the UAV Digital Twin. Styled using the SpaceX-derived token specification in [DESIGN.md](./DESIGN.md) and implemented using pure **HTML5, CSS3, and Vanilla JavaScript** with **Plotly.js** and native WebSockets, served directly by the FastAPI backend on `http://localhost:8000` or hosted statically via GitHub Pages.
 
 ---
 
